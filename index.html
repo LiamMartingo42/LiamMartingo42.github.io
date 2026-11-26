@@ -1,890 +1,214 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liam Martingo — Software Developer</title>
-  <meta name="description"
-    content="Liam Martingo builds software for retail by day and chases space, atoms and chess puzzles by night.">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90' fill='%23D98E4A'>&%239822;</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --noite: #0E1526;
-      --nebulosa: #182238;
-      --linha: rgba(237, 231, 217, 0.12);
-      --estrela: #EDE7D9;
-      --poeira: #98A0B3;
-      --cobre: #D98E4A;
-      --orbital: #8FD6CB;
-      --display: "Bricolage Grotesque", Georgia, serif;
-      --body: "IBM Plex Sans", system-ui, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--noite);
-      color: var(--estrela);
-      font-family: var(--body);
-      font-size: 1.0625rem;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--orbital);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    .wrap {
-      max-width: 60rem;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* ---------- header ---------- */
-
-    .site-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.5rem 1rem;
-      padding: 1.75rem 0;
-    }
-
-    .wordmark {
-      font-family: var(--mono);
-      font-size: 0.9375rem;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      color: var(--estrela);
-      white-space: nowrap;
-    }
-
-    .wordmark .knight {
-      color: var(--cobre);
-    }
-
-    .head-links {
-      display: flex;
-      gap: 1.5rem;
-      font-family: var(--mono);
-      font-size: 0.875rem;
-    }
-
-    .head-links a {
-      color: var(--poeira);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .head-links a:hover {
-      color: var(--orbital);
-    }
-
-    /* ---------- hero ---------- */
-
-    .hero {
-      position: relative;
-      padding: 6rem 0 7rem;
-      overflow: hidden;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--cobre);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(2.75rem, 9vw, 5.75rem);
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      max-width: 12ch;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--orbital);
-    }
-
-    .hero .lede {
-      margin-top: 2rem;
-      max-width: 34rem;
-      color: var(--poeira);
-      font-size: 1.125rem;
-    }
-
-    .hero .lede strong {
-      color: var(--estrela);
-      font-weight: 500;
-    }
-
-    /* atom — the one animated moment */
-
-    .atom {
-      position: absolute;
-      top: 50%;
-      right: -4rem;
-      width: 22rem;
-      height: 22rem;
-      transform: translateY(-50%);
-      pointer-events: none;
-      opacity: 0.85;
-      animation: atom-float 9s ease-in-out infinite;
-    }
-
-    @keyframes atom-float {
-
-      0%,
-      100% {
-        transform: translateY(calc(-50% - 8px));
-      }
-
-      50% {
-        transform: translateY(calc(-50% + 8px));
-      }
-    }
-
-    .nucleus {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 14px;
-      height: 14px;
-      margin: -7px 0 0 -7px;
-      border-radius: 50%;
-      background: var(--cobre);
-      box-shadow: 0 0 24px rgba(217, 142, 74, 0.55);
-      animation: nucleus-pulse 4s ease-in-out infinite;
-    }
-
-    @keyframes nucleus-pulse {
-
-      0%,
-      100% {
-        transform: scale(1);
-        box-shadow: 0 0 24px rgba(217, 142, 74, 0.55);
-      }
-
-      50% {
-        transform: scale(1.25);
-        box-shadow: 0 0 38px rgba(217, 142, 74, 0.85);
-      }
-    }
-
-    .orbits {
-      position: absolute;
-      inset: 0;
-      animation: precess 60s linear infinite;
-    }
-
-    @keyframes precess {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .ring {
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(143, 214, 203, 0.28);
-      border-radius: 50%;
-    }
-
-    .ring-1 {
-      transform: rotate(0deg) scaleY(0.42);
-    }
-
-    .ring-2 {
-      transform: rotate(62deg) scaleY(0.42);
-    }
-
-    .ring-3 {
-      transform: rotate(-58deg) scaleY(0.42);
-    }
-
-    .orbit-spin {
-      position: absolute;
-      inset: 0;
-      animation: orbit-spin 14s linear infinite;
-    }
-
-    .ring-2 .orbit-spin {
-      animation-duration: 21s;
-      animation-direction: reverse;
-    }
-
-    .ring-3 .orbit-spin {
-      animation-duration: 29s;
-    }
-
-    .electron {
-      position: absolute;
-      top: -4px;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      margin-left: -4px;
-      border-radius: 50%;
-      background: var(--orbital);
-      box-shadow: 0 0 10px rgba(143, 214, 203, 0.8);
-    }
-
-    @keyframes orbit-spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* ---------- sections ---------- */
-
-    section {
-      padding: 4.5rem 0;
-      border-top: 1px solid var(--linha);
-    }
-
-    .hero {
-      border-top: none;
-    }
-
-    .section-label {
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--poeira);
-      margin-bottom: 0.75rem;
-    }
-
-    section h2 {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
-      letter-spacing: -0.01em;
-      margin-bottom: 2rem;
-    }
-
-    /* ---------- about ---------- */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 12rem;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .about-grid p+p {
-      margin-top: 1.25rem;
-    }
-
-    .about-grid .facts {
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      color: var(--poeira);
-      list-style: none;
-      margin-top: 1.5rem;
-    }
-
-    .facts li {
-      padding: 0.4rem 0;
-    }
-
-    .facts li::before {
-      content: "· ";
-      color: var(--cobre);
-    }
-
-    .portrait {
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-      filter: saturate(0.9);
-      border: 1px solid var(--linha);
-    }
-
-    /* ---------- scoresheet ---------- */
-
-    .scoresheet-note {
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      color: var(--poeira);
-      margin: -1rem 0 2.5rem;
-      max-width: 40rem;
-    }
-
-    .scoresheet {
-      list-style: none;
-    }
-
-    .move {
-      display: grid;
-      grid-template-columns: 7.5rem minmax(0, 1fr);
-      gap: 1.5rem;
-      padding: 1.75rem 0;
-      border-top: 1px solid var(--linha);
-    }
-
-    .move:last-child {
-      border-bottom: 1px solid var(--linha);
-    }
-
-    .notation {
-      font-family: var(--mono);
-      font-size: 1rem;
-      font-weight: 500;
-      padding-top: 0.3rem;
-    }
-
-    .move.white .notation {
-      color: var(--cobre);
-    }
-
-    .move.black .notation {
-      color: var(--orbital);
-    }
-
-    .move-head {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .move-head h3 {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 1.375rem;
-      letter-spacing: -0.01em;
-    }
-
-    .move-head h3 a {
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
-    }
-
-    .move-head h3 a:hover {
-      border-color: var(--cobre);
-    }
-
-    .move-head .year {
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      color: var(--poeira);
-    }
-
-    .move-head .badge {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--poeira);
-      border: 1px solid var(--linha);
-      border-radius: 999px;
-      padding: 0.1rem 0.6rem;
-    }
-
-    .move p {
-      color: var(--poeira);
-      margin-top: 0.5rem;
-      max-width: 38rem;
-    }
-
-    .move .tags {
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      color: var(--estrela);
-      opacity: 0.75;
-      margin-top: 0.75rem;
-    }
-
-    .live-meta {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      color: var(--poeira);
-      margin-top: 0.75rem;
-    }
-
-    .live-dot {
-      flex: none;
-      align-self: center;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--orbital);
-      box-shadow: 0 0 8px rgba(143, 214, 203, 0.8);
-      animation: live-blink 2.4s ease-in-out infinite;
-    }
-
-    .live-meta .live-msg {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      opacity: 0.8;
-    }
-
-    @keyframes live-blink {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0.25;
-      }
-    }
-
-    .activity {
-      margin: 0 0 2.5rem;
-    }
-
-    .activity[hidden] {
-      display: none;
-    }
-
-    .activity .section-label {
-      margin-bottom: 1.25rem;
-    }
-
-    .activity-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-      gap: 1rem;
-    }
-
-    .activity-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      border: 1px solid var(--linha);
-      border-radius: 8px;
-      padding: 1.1rem 1.25rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .activity-item:hover {
-      border-color: var(--cobre);
-    }
-
-    .act-head {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem 0.75rem;
-    }
-
-    .act-head .live-dot {
-      align-self: center;
-    }
-
-    .act-head a {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 1.0625rem;
-      overflow-wrap: anywhere;
-      color: var(--estrela);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
-    }
-
-    .act-head a:hover {
-      border-color: var(--cobre);
-    }
-
-    .act-when {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--poeira);
-    }
-
-    .act-desc {
-      color: var(--poeira);
-      font-size: 0.875rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .act-lang {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--orbital);
-      opacity: 0.75;
-      margin-top: auto;
-    }
-
-    /* ---------- toolbox ---------- */
-
-    .tool-group+.tool-group {
-      margin-top: 2rem;
-    }
-
-    .tool-group h3 {
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cobre);
-      margin-bottom: 1rem;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      list-style: none;
-    }
-
-    .chips li {
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid var(--linha);
-      border-radius: 999px;
-      background: var(--nebulosa);
-    }
-
-    /* ---------- contact ---------- */
-
-    .contact p {
-      color: var(--poeira);
-      max-width: 34rem;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .btn {
-      font-family: var(--mono);
-      font-size: 0.9375rem;
-      text-decoration: none;
-      padding: 0.75rem 1.5rem;
-      border-radius: 4px;
-      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--cobre);
-      color: var(--noite);
-      font-weight: 500;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      background: #E39D5C;
-    }
-
-    .btn-ghost {
-      border: 1px solid var(--linha);
-      color: var(--estrela);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--orbital);
-      color: var(--orbital);
-    }
-
-    /* ---------- footer ---------- */
-
-    footer {
-      border-top: 1px solid var(--linha);
-      padding: 3rem 0 4rem;
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      color: var(--poeira);
-    }
-
-    footer .quote {
-      max-width: 36rem;
-      font-style: italic;
-    }
-
-    footer .colophon {
-      margin-top: 1.5rem;
-    }
-
-    /* ---------- responsive ---------- */
-
-    @media (max-width: 44rem) {
-      .atom {
-        width: 15rem;
-        height: 15rem;
-        right: -5rem;
-        opacity: 0.3;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .portrait {
-        max-width: 10rem;
-      }
-
-      .move {
-        grid-template-columns: 1fr;
-        gap: 0.4rem;
-      }
-
-      .hero {
-        padding: 4rem 0 5rem;
-      }
-    }
-
-    /* ---------- reduced motion ---------- */
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .btn-primary:hover {
-        transform: none;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <div class="wrap">
-    <header class="site-head">
-      <a class="wordmark" href="/"><span class="knight">&#9822;</span> liam.martingo</a>
-      <nav class="head-links" aria-label="Links">
-        <a href="https://github.com/LiamMartingo42">github</a>
-        <a href="https://www.linkedin.com/in/liam-martingo-rodrigues-7891a8176/">linkedin</a>
-        <a href="mailto:liammartingo@gmail.com">email</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero" aria-label="Introduction">
-        <div class="atom" aria-hidden="true">
-          <div class="nucleus"></div>
-          <div class="orbits">
-            <div class="ring ring-1">
-              <div class="orbit-spin"><span class="electron"></span></div>
-            </div>
-            <div class="ring ring-2">
-              <div class="orbit-spin"><span class="electron"></span></div>
-            </div>
-            <div class="ring ring-3">
-              <div class="orbit-spin"><span class="electron"></span></div>
-            </div>
-          </div>
-        </div>
-        <p class="eyebrow">Liam Martingo · Software developer · Brazil</p>
-        <h1>Science is an art. <em>I build accordingly.</em></h1>
-        <p class="lede">By day I develop inovation and maintein software for <strong>TOTVS S.A</strong>. The rest of
-          the time I chase whatever looks hard and interesting: space, atoms, and chess puzzles.</p>
-      </section>
-
-      <section id="about">
-        <p class="section-label">01 — The player</p>
-        <h2>Curiosity sets the pace</h2>
-        <div class="about-grid">
-          <div>
-            <p>I develop solutions with AI & Inovation at TOTVS S.A, the leader of Tech in Brazil for every sector,
-              working across products and automations in process intern. Before that: two NASA Space Apps hackathons, an
-              inventory management system for pharmaceutical retail, and a habit of turning every spare weekend into a
-              side project.</p>
-            <p>Right now I'm learning Rust and Infrastructure as Code — because the stack I don't know yet is the one I
-              want next.</p>
-            <ul class="facts">
-              <li>plays chess, hunts puzzles</li>
-              <li>space and atoms, in that order</li>
-              <li>software or hardware — both count</li>
-            </ul>
-          </div>
-          <img class="portrait" src="assets/images/foto.jpeg" alt="Portrait of Liam Martingo" width="192" height="192"
-            loading="lazy">
-        </div>
-      </section>
-
-      <section id="projects">
-        <p class="section-label">02 — The game so far</p>
-        <h2>Projects, move by move</h2>
-        <p class="scoresheet-note">Six moves of a Sicilian — one per project, in playing order. Copper plays White, teal
-          plays Black.</p>
-
-        <div class="activity" data-activity-user="LiamMartingo42" hidden>
-          <p class="section-label">Live · recent pushes on GitHub</p>
-          <ul class="activity-list"></ul>
-        </div>
-
-        <ol class="scoresheet">
-          <li class="move white" data-repo="LiamMartingo42/CR-SpaceWalker">
-            <span class="notation">1. e4</span>
-            <div>
-              <div class="move-head">
-                <h3><a href="https://github.com/LiamMartingo42/CR-SpaceWalker">CR-SpaceWalker</a></h3>
-                <span class="year">2024 · NASA Space Apps</span>
-              </div>
-              <p>An immersive-reality game scored with 8D audio and built from images and sounds collected by the James
-                Webb Space Telescope.</p>
-              <p class="tags">Python · game design · spatial audio</p>
-            </div>
-          </li>
-          <li class="move black">
-            <span class="notation">1... c5</span>
-            <div>
-              <div class="move-head">
-                <h3>VLTech Inventory</h3>
-                <span class="year">2024</span>
-                <span class="badge">private build</span>
-              </div>
-              <p>An integrated stock management and analysis system for pharmaceutical retail — backend, frontend and
-                automations under one roof.</p>
-              <p class="tags">Python · JavaScript · Docker · PostgreSQL</p>
-            </div>
-          </li>
-          <li class="move white" data-repo="LiamMartingo42/neur.AI_BioSpaceExplorer_HACKATHON-NASA-2025">
-            <span class="notation">2. Nf3</span>
-            <div>
-              <div class="move-head">
-                <h3><a href="https://github.com/LiamMartingo42/neur.AI_BioSpaceExplorer_HACKATHON-NASA-2025">BioSpace
-                    Explorer</a></h3>
-                <span class="year">2025 · NASA Space Apps</span>
-              </div>
-              <p>A knowledge engine for space biology: React frontend, FastAPI backend and n8n pipelines digesting
-                NASA's research corpus.</p>
-              <p class="tags">TypeScript · FastAPI · n8n</p>
-            </div>
-          </li>
-          <li class="move black">
-            <span class="notation">2... d6</span>
-            <div>
-              <div class="move-head">
-                <h3>ComicsAI</h3>
-                <span class="year">2025</span>
-                <span class="badge">private build</span>
-              </div>
-              <p>A comic book studio where you develop the story in chat, generate the panels with AI, and export the
-                finished issue as a PDF.</p>
-              <p class="tags">Django · React · OpenAI API · Redis</p>
-            </div>
-          </li>
-          <li class="move white">
-            <span class="notation">3. d4</span>
-            <div>
-              <div class="move-head">
-                <h3>Physics Problems</h3>
-                <span class="year">2026</span>
-                <span class="badge">private build</span>
-              </div>
-              <p>A website that walks students through solving physics problems step by step — the web successor to an
-                older CLI experiment.</p>
-              <p class="tags">Python · web</p>
-            </div>
-          </li>
-          <li class="move black">
-            <span class="notation">3... cxd4</span>
-            <div>
-              <div class="move-head">
-                <h3>DrawDream</h3>
-                <span class="year">2026</span>
-                <span class="badge">private build</span>
-              </div>
-              <p>An intelligent art studio with one promise: create everything with a simple pen.</p>
-              <p class="tags">TypeScript · AI image generation</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section id="toolbox">
-        <p class="section-label">03 — The pieces</p>
-        <h2>Toolbox</h2>
-        <div class="tool-group">
-          <h3>In play</h3>
-          <ul class="chips">
-            <li>Python</li>
-            <li>Django</li>
-            <li>JavaScript</li>
-            <li>PostgreSQL</li>
-            <li>Docker</li>
-            <li>Linux</li>
-            <li>AWS</li>
-            <li>Git</li>
-            <li>Arduino</li>
-            <li>Raspberry Pi</li>
-          </ul>
-        </div>
-        <div class="tool-group">
-          <h3>In study</h3>
-          <ul class="chips">
-            <li>Rust</li>
-            <li>Terraform</li>
-            <li>Kubernetes</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="contact" class="contact">
-        <p class="section-label">04 — Endgame</p>
-        <h2>Your move.</h2>
-        <p>Open to hard problems, odd ideas and good games. The fastest way to reach me is email; the second fastest is
-          a chess board.</p>
-        <div class="contact-actions">
-          <a class="btn btn-primary" href="mailto:liammartingo@gmail.com">Write me an email</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/liam-martingo-rodrigues-7891a8176/">LinkedIn</a>
-          <a class="btn btn-ghost" href="https://github.com/LiamMartingo42">GitHub</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p class="quote">"No problem can be solved by the same person who created it." — Albert Einstein, favorite quote
-        and standing excuse for asking better questions.</p>
-      <p class="colophon">Set in Bricolage Grotesque &amp; IBM Plex · rebuilt 2026</p>
-    </footer>
-  </div>
-
-  <script>
+<!doctype html><html lang="en" style="color-scheme:dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0E1526"><meta name="description" content="Liam Martingo — software developer at TOTVS in Brazil. Projects and interests in science, AI, robotics and chess."><title>Liam Martingo — Software Developer</title><link rel="preload" href="assets/fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url("assets/fonts/bricolage-grotesque-600.woff2") format('woff2');
+}
+@font-face{
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-400.woff2") format('woff2');
+}
+@font-face{
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-500.woff2") format('woff2');
+}
+:root{ --ease-out:cubic-bezier(.23,1,.32,1); --press:160ms; --quick:200ms; }
+*{box-sizing:border-box}
+body{margin:0}
+html{scroll-behavior:smooth}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+svg{flex:none}
+.icon{width:20px;height:20px;vertical-align:middle}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+p{max-width:68ch}
+h1,h2,h3{text-wrap:balance}
+ul,ol{padding:0;list-style:none}
+section[id]{scroll-margin-top:24px}
+main:focus{outline:none}
+.site{--noite:#0E1526;--nebulosa:#182238;--estrela:#EDE7D9;--poeira:#ADB5C5;--cobre:#DFA36C;--orbital:#8FD6CB;--linha:#344056;--display:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',sans-serif;background:var(--noite);color:var(--estrela);font:400 17px/1.65 var(--body);min-height:100svh;color-scheme:dark;overflow:clip;scrollbar-color:var(--linha) var(--noite)}
+.site ::selection{background:var(--orbital);color:var(--noite)}
+.site a:focus-visible,.site button:focus-visible{outline:3px solid var(--orbital);outline-offset:5px;border-radius:3px}
+.site .skip-link{position:fixed;left:20px;top:10px;z-index:10;background:var(--estrela);color:var(--noite);padding:10px 18px;transform:translateY(-180%)}
+.site .skip-link:focus{transform:translateY(0)}
+.wrap{max-width:1216px;padding:0 40px;margin:auto}
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:100px;border-bottom:1px solid var(--linha)}
+.wordmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;letter-spacing:-.025em;font-size:20px;min-height:44px}
+.wordmark .icon{color:var(--cobre);width:26px;height:26px}
+.site-head nav,footer nav{display:flex;gap:25px;align-items:center}
+.site-head nav a,footer nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:color var(--quick) ease,text-decoration-color var(--quick) ease}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.73fr);gap:clamp(32px,6vw,80px);align-items:center;min-height:calc(100svh - 100px);padding:52px 0 60px}
+.hero-copy{min-width:0;animation:arrive 500ms var(--ease-out) both}
+.hero h1{font:600 clamp(46px,5.8vw,80px)/1.04 var(--display);letter-spacing:-.035em;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--orbital)}
+.lede{color:var(--poeira);font-size:18px;max-width:42ch;margin-top:28px}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:30px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:20px;min-height:52px;padding:12px 22px;border-radius:4px;text-decoration:none;font-weight:500;transition:transform var(--press) var(--ease-out),background-color var(--quick) ease,color var(--quick) ease;user-select:none;-webkit-user-select:none}
+.btn-primary{color:var(--noite);background:var(--cobre)}
+.btn:active{transform:scale(.97)}
+.text-link{min-height:44px;display:inline-flex;align-items:center;gap:10px;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.text-link .icon,.btn .icon{width:18px;height:18px}
+.interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:38px;max-width:440px;color:var(--poeira);font-size:14px}
+.interests li{display:flex;align-items:center;gap:10px}
+.interests .icon{color:var(--orbital);width:22px;height:22px}
+.portrait-frame{position:relative;min-width:0}
+.portrait-frame:before{content:'';position:absolute;inset:-12px 12px 12px -12px;border:1px solid var(--linha);pointer-events:none}
+.portrait{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.portrait-frame picture{display:block;position:relative}
+section:not(.hero){padding:92px 0;border-top:1px solid var(--linha)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:40px}
+.section-head h2,.contact h2{font:600 clamp(32px,3.4vw,48px)/1.12 var(--display);letter-spacing:-.025em;max-width:17ch}
+.section-head p{color:var(--poeira);font-size:16px;max-width:31ch}
+.move{display:grid;grid-template-columns:104px minmax(0,1fr);gap:24px;border-top:1px solid var(--linha);padding:28px 0}
+.move:last-child{border-bottom:1px solid var(--linha)}
+.notation{font-family:ui-monospace,monospace;font-size:15px;padding-top:7px;color:var(--cobre)}
+.move.black .notation{color:var(--orbital)}
+.move-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.move h3{font:600 25px/1.25 var(--display);letter-spacing:-.02em}
+.move h3 a{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-underline-offset:5px;text-decoration-color:transparent;transition:text-decoration-color var(--quick) ease}
+.move h3 .icon{width:17px;height:17px;color:var(--poeira)}
+.year{font-size:13px;color:var(--poeira)}
+.project-copy>p:not(.tags){color:var(--poeira);margin-top:8px;max-width:68ch}
+.tags{font-size:13px;color:var(--orbital);margin-top:12px}
+.activity{margin-top:52px;background:var(--nebulosa);padding:26px 28px;border-radius:12px;min-height:280px}
+.activity-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.activity h3,.tool-group h3{font:500 16px/1.4 var(--body)}
+.activity-fallback{font-size:15px;color:var(--poeira);margin-top:20px}
+.activity-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 30px;margin-top:20px}
+.activity-item{min-width:0}
+.act-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.act-head a{font-weight:500;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;text-underline-offset:4px}
+.act-when{font-size:12px;color:var(--poeira)}
+.act-desc{font-size:14px;color:var(--poeira);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.act-lang{font-size:12px;color:var(--orbital);display:block;margin-top:4px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--orbital);flex:none}
+.live-meta{font-size:12px;color:var(--poeira);display:flex;align-items:center;gap:6px;margin-top:7px;min-height:20px;flex-wrap:wrap}
+.live-msg{display:none}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:80px}
+.about-copy{color:var(--poeira);min-width:0}
+.about-copy>p+p{margin-top:20px}
+.tool-group{margin-top:32px}
+.tool-group h3{color:var(--estrela);margin-bottom:14px}
+.chips{display:flex;gap:8px 10px;flex-wrap:wrap}
+.chips li{padding:5px 11px;border:1px solid var(--linha);border-radius:4px;font-size:13px;color:var(--estrela)}
+.learning li{color:var(--orbital)}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.contact h2{font-size:clamp(48px,6vw,80px)}
+.contact p{color:var(--poeira);margin-top:20px;max-width:40ch}
+.contact-actions{display:flex;align-items:flex-start;flex-direction:column;gap:16px;flex:none}
+footer{padding:30px 0 100px;border-top:1px solid var(--linha);display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--poeira)}
+footer nav a{font-size:13px}
+.colophon{width:100%;font-size:12px}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);background:var(--orbital);color:var(--noite)}
+.site-head nav a:hover,footer nav a:hover{color:var(--orbital);text-decoration-color:currentColor}
+.move h3 a:hover{text-decoration-color:var(--cobre)}
+.text-link:hover{color:var(--orbital)}}
+@media(min-width:1440px){.hero{min-height:740px}}
+@media(max-width:900px){.wrap{padding:0 28px}
+.hero{gap:36px}
+.hero h1{font-size:clamp(46px,6vw,64px)}
+.about{gap:40px}
+.section-head{align-items:start;flex-direction:column;gap:18px}
+.section-head p{max-width:48ch}
+.lede{font-size:17px}
+.hero-actions{gap:12px}
+.btn{font-size:15px;padding:12px 16px;gap:12px}
+.interests{gap:12px;font-size:12px}
+.move-head{display:block}
+.year{display:block;margin-top:6px}}
+@media(max-width:700px){.wrap{padding:0 max(20px,env(safe-area-inset-left))}
+.site-head{min-height:84px;flex-wrap:wrap;padding:15px 0;gap:0 20px}
+.wordmark{font-size:18px}
+.site-head nav{gap:18px}
+.site-head nav a{font-size:14px}
+.hero{display:flex;flex-direction:column;align-items:stretch;padding:36px 0 52px;gap:36px;min-height:0}
+.hero-copy{order:0}
+.hero h1{font-size:clamp(44px,10.6vw,68px);max-width:14ch}
+.lede{margin-top:24px;font-size:17px}
+.hero-actions{margin-top:24px;gap:10px 24px}
+.interests{font-size:13px;margin-top:28px;gap:12px 16px;max-width:440px}
+.portrait-frame{order:1;max-width:440px;width:100%;align-self:center}
+.portrait-frame:before{inset:-8px 8px 8px -8px}
+.portrait{aspect-ratio:3/4}
+.hero-actions .btn{min-height:50px}
+.section-head h2{font-size:36px}
+section:not(.hero){padding:56px 0}
+.section-head{margin-bottom:28px}
+.move{grid-template-columns:68px minmax(0,1fr);gap:12px;padding:24px 0}
+.move h3{font-size:24px}
+.notation{font-size:13px}
+.project-copy>p:not(.tags){font-size:16px}
+.activity{padding:22px 18px;min-height:450px;margin-top:36px}
+.activity-list{grid-template-columns:1fr;gap:16px}
+.activity-heading{gap:4px}
+.about{display:block}
+.about .section-head{margin-bottom:28px}
+.contact{align-items:start;flex-direction:column;gap:28px}
+.contact-actions{width:100%}
+.contact-actions .btn{width:100%}
+footer{padding-bottom:110px;display:block}
+footer nav{gap:24px;margin:8px 0}
+.colophon{margin-top:6px}}
+@media(max-width:370px){.site-head nav{gap:18px}
+.site-head{justify-content:flex-start}
+.hero h1{font-size:44px}
+.move{display:block}
+.notation{display:block;margin-bottom:10px}
+.interests{font-size:12px;gap:10px}
+.hero-actions{gap:10px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+.site *,.site *:before,.site *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.site .btn:active,.site .btn:hover{transform:none}
+.hero-copy{opacity:1;transform:none}}
+html.keyboard-nav{scroll-behavior:auto}
+html.keyboard-nav .site *{transition:none!important;animation:none!important}
+
+</style><link rel="icon" type="image/svg+xml" href="assets/knight.svg">
+<link rel="canonical" href="https://liammartingo42.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liam Martingo — Software Developer">
+<meta property="og:description" content="Software, science, AI, robotics and the next good chess move.">
+<meta property="og:image" content="https://liammartingo42.github.io/assets/liam-960.webp">
+<meta property="og:url" content="https://liammartingo42.github.io/"></head><body><div class="site v1">
+ <a class="skip-link" href="#main">Skip to content</a>
+ <div class="wrap">
+ <header class="site-head"><a class="wordmark" href="#main" aria-label="Liam Martingo, home"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h13M7 18h10l-1-5 3-5-4-5-5 1-4 6 4 2 3-3M11 4l-1-2"/><circle cx="14" cy="6" r=".6" fill="currentColor"/></svg><span>liam.martingo</span></a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="mailto:liammartingo@gmail.com">Email <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav></header>
+ <main id="main" tabindex="-1">
+ <section class="hero" aria-label="Introduction">
+ <div class="hero-copy"><h1>Science is an art.<br><em>I build accordingly.</em></h1><p class="lede">I’m Liam, a software developer at TOTVS in Brazil. My interests connect science, AI, robotics and the next good chess move.</p><div class="hero-actions"><a class="btn btn-primary" href="#projects">See my projects <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="https://github.com/LiamMartingo42">Visit GitHub <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-9 9"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div><ul class="interests" aria-label="My interests"><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg><span>Science</span></li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h13M7 18h10l-1-5 3-5-4-5-5 1-4 6 4 2 3-3M11 4l-1-2"/><circle cx="14" cy="6" r=".6" fill="currentColor"/></svg><span>Chess</span></li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4m-13-5h6v4H9z"/></svg><span>Artificial intelligence</span></li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M1 11v5m22-5v5M9 16h6"/><circle cx="8" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/></svg><span>Robotics</span></li></ul></div>
+ <figure class="portrait-frame"><picture><source type="image/webp" srcset="assets/liam-480.webp 480w, assets/liam-960.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 420px"><img class="portrait" src="assets/liam-960.webp" width="960" height="1280" alt="Liam Martingo wearing headphones, with a lantern-lit village scene in the background" fetchpriority="high" decoding="async"></picture></figure>
+ </section>
+ <section class="projects" id="projects"><div class="section-head"><h2>Projects, move by move.</h2><p>Six projects. Six moves of a Sicilian. A record of what I’ve been building.</p></div>
+ <ol class="scoresheet"><li class="move white" data-repo="LiamMartingo42/CR-SpaceWalker"><span class="notation">1. e4</span><div class="project-copy"><div class="move-head"><h3><a href="https://github.com/LiamMartingo42/CR-SpaceWalker">CR-SpaceWalker<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-9 9"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></h3><span class="year">2024 · NASA Space Apps</span></div><p>An immersive-reality game with spatial audio, built from images and sounds collected by the James Webb Space Telescope.</p><p class="tags">Python · game design · spatial audio</p></div></li>
+<li class="move black"><span class="notation">1… c5</span><div class="project-copy"><div class="move-head"><h3>VLTech Inventory</h3><span class="year">2024 · Private project</span></div><p>Stock management and analysis for pharmaceutical retail, bringing the backend, interface and automations together.</p><p class="tags">Python · JavaScript · Docker · PostgreSQL</p></div></li>
+<li class="move white" data-repo="LiamMartingo42/neur.AI_BioSpaceExplorer_HACKATHON-NASA-2025"><span class="notation">2. Nf3</span><div class="project-copy"><div class="move-head"><h3><a href="https://github.com/LiamMartingo42/neur.AI_BioSpaceExplorer_HACKATHON-NASA-2025">BioSpace Explorer<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-9 9"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></h3><span class="year">2025 · NASA Space Apps</span></div><p>A knowledge engine for space biology, with a React interface, FastAPI backend and n8n pipelines for NASA’s research corpus.</p><p class="tags">TypeScript · FastAPI · n8n</p></div></li>
+<li class="move black"><span class="notation">2… d6</span><div class="project-copy"><div class="move-head"><h3>ComicsAI</h3><span class="year">2025 · Private project</span></div><p>A comic book studio for developing stories in chat, generating panels with AI and exporting the finished issue as a PDF.</p><p class="tags">Django · React · OpenAI API · Redis</p></div></li>
+<li class="move white"><span class="notation">3. d4</span><div class="project-copy"><div class="move-head"><h3>Physics Problems</h3><span class="year">2026 · Private project</span></div><p>Step-by-step physics problem solving on the web, continuing an earlier command-line experiment.</p><p class="tags">Python · web</p></div></li>
+<li class="move black"><span class="notation">3… cxd4</span><div class="project-copy"><div class="move-head"><h3>DrawDream</h3><span class="year">2026 · Private project</span></div><p>An art studio exploring AI image generation, with a simple pen as its starting point.</p><p class="tags">TypeScript · AI image generation</p></div></li></ol>
+ <aside class="activity" data-activity-user="LiamMartingo42" aria-label="Recent GitHub activity"><div class="activity-heading"><h3>Recently on GitHub</h3><a class="text-link" href="https://github.com/LiamMartingo42?tab=repositories">See repositories <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><p class="activity-fallback">Public repository updates appear here when GitHub is available. You can also browse them on GitHub.</p><ul class="activity-list"></ul></aside>
+ </section>
+ <section id="about" class="about"><div class="section-head"><h2>A curious mind.<br>A practical approach.</h2></div><div class="about-copy"><p>I develop software and AI solutions at TOTVS. Outside work, I’ve taken part in two NASA Space Apps hackathons and built projects spanning scientific exploration, inventory management and creative tools.</p><p>Science gives me questions. Chess makes me think ahead. AI gives me new ways to build. Robotics is where my curiosity about software meets the physical world.</p><p>I’m currently learning Rust and Infrastructure as Code, alongside my interest in Arduino and Raspberry Pi.</p><div class="tool-group"><h3>Tools I work with</h3><ul class="chips"><li>Python</li><li>Django</li><li>JavaScript</li><li>PostgreSQL</li><li>Docker</li><li>Linux</li><li>AWS</li><li>Git</li><li>Arduino</li><li>Raspberry Pi</li></ul></div><div class="tool-group"><h3>Currently learning</h3><ul class="chips learning"><li>Rust</li><li>Terraform</li><li>Kubernetes</li></ul></div></div></section>
+ <section id="contact" class="contact"><div><h2>Your move.</h2><p>Have a hard problem, an interesting idea or a good chess challenge? Let’s talk.</p></div><div class="contact-actions"><a class="btn btn-primary" href="mailto:liammartingo@gmail.com">Write me an email <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="https://www.linkedin.com/in/liam-martingo-rodrigues-7891a8176/">Visit LinkedIn <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-9 9"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></section>
+ </main><footer><p>Liam Martingo · Software developer · Brazil</p><nav aria-label="Social links"><a href="https://github.com/LiamMartingo42">GitHub</a><a href="https://www.linkedin.com/in/liam-martingo-rodrigues-7891a8176/">LinkedIn</a><a href="mailto:liammartingo@gmail.com">Email</a></nav><p class="colophon">Bricolage Grotesque &amp; IBM Plex Sans · Local fonts · 2026</p></footer>
+ </div></div><script>
     // Progressive enhancement: enriquece os projetos públicos com a última
     // alteração ao vivo do GitHub. Se qualquer fetch falhar (rate limit, rede,
     // repo movido), o cartão permanece com o conteúdo estático — nada quebra.
-    (function () {
-      var rtf = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
+    function enhance(root) {
+      var rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
       function tempoRelativo(iso) {
         var diffMs = new Date(iso).getTime() - Date.now();
@@ -912,8 +236,9 @@
       }
 
       async function enriquecer(move) {
+        if (move.querySelector('.live-meta')) return;
         var repo = move.getAttribute('data-repo');
-        var resp = await fetch('https://api.github.com/repos/' + repo + '/commits?per_page=1', {
+        var resp = await fetch('https://api.github.com/repos/' + repo + '/commits?per_page=1', { signal: AbortSignal.timeout(8000),
           headers: { Accept: 'application/vnd.github+json' }
         });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -921,6 +246,7 @@
         var commit = dados && dados[0] && dados[0].commit;
         if (!commit) throw new Error('sem commit');
 
+        if (!move.isConnected) return;
         var meta = document.createElement('p');
         meta.className = 'live-meta';
 
@@ -930,7 +256,7 @@
 
         var quando = document.createElement('span');
         quando.className = 'live-when';
-        quando.textContent = 'atualizado ' + tempoRelativo((commit.committer || commit.author).date);
+        quando.textContent = 'updated ' + tempoRelativo((commit.committer || commit.author).date);
 
         var msg = document.createElement('span');
         msg.className = 'live-msg';
@@ -944,14 +270,14 @@
         head.parentNode.insertBefore(meta, head.nextSibling);
       }
 
-      document.querySelectorAll('.move[data-repo]').forEach(function (move) {
+      root.querySelectorAll('.move[data-repo]').forEach(function (move) {
         enriquecer(move).catch(function () { /* mantém o cartão estático */ });
       });
 
       // Faixa "atividade recente": lista os repositórios públicos não-fork
       // mais recentemente atualizados. Some (fica hidden) se o fetch falhar.
       var DENYLIST = ['liammartingo42.github.io', 'liammartingo42'];
-      var MAX_ITENS = 5;
+      var MAX_ITENS = 4;
       var FRIENDLY = {
         'neur.ai_biospaceexplorer_hackathon-nasa-2025': 'BioSpace Explorer'
       };
@@ -960,7 +286,7 @@
         var user = bloco.getAttribute('data-activity-user');
         var resp = await fetch(
           'https://api.github.com/users/' + user + '/repos?sort=pushed&per_page=100',
-          { headers: { Accept: 'application/vnd.github+json' } }
+          { signal: AbortSignal.timeout(8000), headers: { Accept: 'application/vnd.github+json' } }
         );
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         var repos = await resp.json();
@@ -971,6 +297,7 @@
           .slice(0, MAX_ITENS);
         if (!recentes.length) throw new Error('sem repositórios');
 
+        if (!bloco.isConnected) return;
         var lista = bloco.querySelector('.activity-list');
         recentes.forEach(function (r) {
           var li = document.createElement('li');
@@ -991,7 +318,7 @@
 
           var when = document.createElement('span');
           when.className = 'act-when';
-          when.textContent = 'atualizado ' + tempoRelativo(r.pushed_at);
+          when.textContent = 'updated ' + tempoRelativo(r.pushed_at);
 
           head.appendChild(dot);
           head.appendChild(link);
@@ -1015,15 +342,13 @@
           lista.appendChild(li);
         });
 
-        bloco.hidden = false;
+        bloco.querySelector('.activity-fallback').hidden = true; bloco.hidden = false;
       }
 
-      document.querySelectorAll('.activity[data-activity-user]').forEach(function (bloco) {
+      root.querySelectorAll('.activity[data-activity-user]').forEach(function (bloco) {
         montarAtividade(bloco).catch(function () { /* mantém a faixa oculta */ });
       });
-    })();
-  </script>
+    }
+document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keyboard-nav')});document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard-nav'));
 
-</body>
-
-</html>
+enhance(document.querySelector('.site'))</script></body></html>
